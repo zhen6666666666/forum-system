@@ -60,7 +60,7 @@ Forum/
     ├── static/               # 静态资源 (默认头像、图标)
     ├── manifest.json         # 应用配置文件
     └── pages.json            # 路由与导航栏配置
-
+```
 ---
 
 ##  快速启动指南
