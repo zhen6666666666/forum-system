@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/forum_db?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: password
+
+  servlet:
+    multipart:
+      max-file-size: 1000MB       # 限制单个文件最大 10MB
+      max-request-size: 5000MB    # 限制单次请求所有文件总大小最大 50MB
+
+redis:
+  host: localhost
+  port: 6379
+  password:
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+servlet:
+  encoding:
+    charset: UTF-8
+    force: true
+    enabled: true

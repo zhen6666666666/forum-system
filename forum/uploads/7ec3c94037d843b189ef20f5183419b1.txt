@@ -1,0 +1,85 @@
+实验6 图⽚裁剪插件
+© Li Maofeng
+1. 实验⽬的
+1. 利⽤ JS、HTML&CSS动态⽣成图⽚、镜头框、绘图框元素，并设置⻛格
+2. 通过使⽤ CSS position属性布局图⽚和镜头框
+3. 重温 HTML5 Canvas 绘画，学习新的 drawImage() 函数获取图⽚数据并使⽤拉伸⽐例绘制
+4. 掌握 mousedown 、 mousemove 、 mouseup 事件结合使⽤处理截取框数据的计算，通知注意事件冒泡的影响。
+2. 实验内容
+编写的图⽚截取，在⻚⾯中提供容器div，在JS中动态⽣提供的图⽚元素、取景框和绘图canvas；编写⿏标拖拽事件，动态
+改变取景框的⼤⼩和位置，完成截图，把截图数据绘制到canas上。
+3. 实验思路
+内容1. HTML布局
+整个外框 div#ct， 对应的CSS position属性为"relative"
+相对布局
+-
+建⽴ImageCutter类，在类中动态⽣成各元素
+在容器ct中⽣成图⽚元素 <img>,同时禁⽌掉拖拽 dragonable="false"
+在容器ct中⽣成取景框div#cover, position="absolute"
+绝对布局，同时使⽤ rgba()使其背景半透明
+在容器ct中⽣成绘图canvas
+new ImageCutter(container, img-url, width, height)
+内容2. ⿏标事件中进⾏截图
+div#ct的mousedown事件中记录截图起始点
+-
+div#ct的mousemove事件中计算截图宽⾼，
+并修改cover的left、top、width和height
+使其跟随⿏标动态显⽰取景框
+div#ct的mouseup事件中，计算最总截图参数，
+使⽤darawImage获取并绘制截图数据到canvas中
+由于web事件的冒泡效应，在mousemove和mouseup
+事件中可能存在获取的事件对象⽬标元素可能是在cover
+元素上，需要特别处理
+对应的静态元素HTML代码和CSS代码
+关于canvas的drawImage函数定义和⽤法
+drawImage() ⽅法在画布上绘制图像、画布或视频。
+drawImage() ⽅法也能够绘制图像的某些部分，以及/或者增加或减少图像的尺⼨
+在画布上定位图像：
+context.drawImage(img,x,y);
+在画布上定位图像，并规定图像的宽度和⾼度：
+context.drawImage(img,x,y,width,height);
+剪切图像，并在画布上定位被剪切的部分：
+context.drawImage(img,sx,sy,swidth,sheight,x,y,width,height);
+关于⿏标事件坐标
+clientX, clientY: ⿏标在client area的位置，这个可视区域指的是浏览器窗⼝的⼤⼩，或者可了解为整个⽹⻚，⽹⻚
+是不会因为滚动条滚动⽽变动的。所以该值并不会因为呈现滚动条⽽变动。
+pageX, pageY: 这个值代表的是⿏标在⻚⾯的位置，因为⽹⻚随着滚动条的滚动⽽变动, ⾸屏指的是你看⻅的第⼀
+屏，滚动后就是第⼆屏,第三屏。所以该值会因滚动⽽变动。
+offsetX, offsetY: ⿏标在具体所属Dom的元素上的位置。
+lauyoutX, layoutY: 与pageX/Y 是⼀个意思，⽕狐没有pageX/Y属性从⽽出的⼀个替代品
+screenX, screenY: 分别表⽰事件发⽣位置相对于客⼾端所在屏幕的⽔平和垂直坐标。
+4. 扩展实验【选做】
+当再次截图是，如果起始点在前次取景框内部，将出现定位错误，请修正
+⿏标移动过程中，取景框边框为dash样式，⿏标释放后取景框边框为solid，同时背景改变
+取景框确定后，使取景框可移动
+其它你认为可改进的⼯作
+<div>学号：xxxxx 姓名：xxx</div>
+<div id="ct">
+<img src="source.jpg" draggable="false">
+<div id="cover"></div>
+<canvas></canvas>
+</div>
+1
+2
+3
+4
+5
+6
+#ct {
+position: relative;
+}
+#cover {
+position: absolute;
+background-color: rgba(255, 0, 0, 0.5);
+}
+1
+2
+3
+4
+5
+6
+7
+8
+实验提交
+请在实验⻚⾯附上“学号姓名⼆维码”以便现场评分
+提交⼯程zip⽂件
