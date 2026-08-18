@@ -62,6 +62,16 @@ Forum/
     └── pages.json            # 路由与导航栏配置
 ```
 ---
+## 📷 页面展示
+
+| 首页展示 | 消息 / 即时通讯 | 社区板块 |
+| :---: | :---: | :---: |
+| <img src="./assets/首页/首页.png" width="260" /> | <img src="./assets/消息/消息.png" width="260" /> | <img src="./assets/板块/板块.png" width="260" /> |
+
+| 内容发布 | 我的 / 个人中心 |
+| :---: | :---: |
+| <img src="./assets/发布/发布.png" width="260" /> | <img src="./assets/我的/个人中心.png" width="260" /> |
+---
 
 ##  快速启动指南
 
