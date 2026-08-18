@@ -60,3 +60,25 @@ Forum/
     ├── static/               # 静态资源 (默认头像、图标)
     ├── manifest.json         # 应用配置文件
     └── pages.json            # 路由与导航栏配置
+
+---
+
+##  快速启动指南
+
+### 1. 环境准备
+JDK：1.8 或 11+
+Node.js：16.x+
+数据库：MySQL 8.0+，Redis 6.0+
+开发工具：IDEA / Eclipse (后端)、HBuilderX (前端)
+
+###2. 后端部署 (forum)
+创建 MySQL 数据库 campus_forum 并导入 schema.sql 数据表结构。
+修改 forum/src/main/resources/application.yml 中的数据库配置与 Redis 密码：
+在 IDEA 中运行 ForumApplication.java 启动后端服务（默认端口 8080）。
+
+###3. 前端部署 (forum-frontend)
+使用 HBuilderX 打开 forum-frontend 目录。
+检查全局网络请求基地址配置（如 config.js 中的 http://localhost:8080）。
+在 HBuilderX 中点击 运行 -> 运行到内置浏览器 即可体验。
+
+---
