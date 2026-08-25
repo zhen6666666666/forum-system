@@ -91,5 +91,4 @@ Node.js：16.x+
 检查全局网络请求基地址配置（如 config.js 中的 http://localhost:8080）。
 在 HBuilderX 中点击 运行 -> 运行到内置浏览器 即可体验。
 
-测试用户 admin1 密码 123
 ---
